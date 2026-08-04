@@ -115,6 +115,39 @@ const programme = [
   },
 ] as const;
 
+const partners = [
+  {
+    name: "Safety Promo",
+    image: "/images/partners/safety-promo.png",
+    format: "wide",
+    alt: "Logo de Safety Promo",
+  },
+  {
+    name: "EvasHair",
+    image: "/images/partners/evashair.webp",
+    format: "wide",
+    alt: "Logo d’EvasHair",
+  },
+  {
+    name: "UNESCO — Délégation permanente d’Haïti",
+    image: "/images/partners/unesco-haiti.webp",
+    format: "tall",
+    alt: "Logo de l’UNESCO — Délégation permanente d’Haïti",
+  },
+  {
+    name: "HI",
+    image: "/images/partners/hi.png",
+    format: "square",
+    alt: "Logo de HI",
+  },
+  {
+    name: "BOSAL",
+    image: "/images/partners/bosal.png",
+    format: "square",
+    alt: "Logo de l’association BOSAL",
+  },
+] as const;
+
 export default function Home() {
   return (
     <>
@@ -141,6 +174,7 @@ export default function Home() {
             <a href="#programme">Programme</a>
             <a href="#conference">Conférence</a>
             <a href="#fanm-vanyan">Exposition</a>
+            <a href="#partenaires">Partenaires</a>
             <a href="#infos">Infos pratiques</a>
           </nav>
 
@@ -420,6 +454,42 @@ export default function Home() {
                 />
               </article>
             </div>
+          </div>
+        </section>
+
+        <section id="partenaires" className="partners-section">
+          <div className="container">
+            <div className="partners-heading section-heading">
+              <div>
+                <p className="partners-kicker">Partenaires de l’édition 2026</p>
+                <h2>Sponsors &amp; partenaires</h2>
+              </div>
+              <p className="partners-intro">
+                Nous remercions les organisations, entreprises et associations
+                qui accompagnent cette édition et contribuent à faire vivre ses
+                valeurs de mémoire, de culture et de transmission.
+              </p>
+            </div>
+
+            <ul className="partners-grid">
+              {partners.map((partner) => (
+                <li
+                  key={partner.name}
+                  className="partner-card"
+                  data-format={partner.format}
+                >
+                  <div className="partner-logo-frame">
+                    <Image
+                      src={partner.image}
+                      alt={partner.alt}
+                      width={220}
+                      height={140}
+                    />
+                  </div>
+                  <p className="partner-name">{partner.name}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
