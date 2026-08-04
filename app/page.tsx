@@ -9,6 +9,7 @@ const CALENDAR_URL =
 
 const speakers = [
   {
+    num: "01",
     name: "Cottecheese Pierre",
     role: "Auteure, conférencière et présidente de Fanm Eklere",
     figure: "Cécile Attiman Coidavid",
@@ -16,6 +17,7 @@ const speakers = [
     image: "/images/cottecheese-pierre.jpeg",
   },
   {
+    num: "02",
     name: "Daïna Mervilus",
     role: "Étudiante en ingénierie d’affaires et podcasteuse engagée",
     figure: "Suzanne Bel-Air",
@@ -23,6 +25,7 @@ const speakers = [
     image: "/images/daina-mervilus.jpeg",
   },
   {
+    num: "03",
     name: "Jehyna Sahyeir Celestin",
     role: "Artiste et chercheuse",
     figure: "Victoria Montou",
@@ -30,6 +33,7 @@ const speakers = [
     image: "/images/jehyna-sahyeir.jpeg",
   },
   {
+    num: "04",
     name: "Kerish H. Roussel",
     role: "Politiste et présidente de PAC Social",
     figure: "Catherine Flon",
@@ -37,6 +41,7 @@ const speakers = [
     image: "/images/kerish-roussel.jpeg",
   },
   {
+    num: "05",
     name: "Kerline Morisseau",
     role: "Enseignante et présidente associative",
     figure: "Marie-Jeanne Lamartinière",
@@ -44,6 +49,7 @@ const speakers = [
     image: "/images/kerline-morisseau.jpeg",
   },
   {
+    num: "06",
     name: "Marie-Michelle Legrand",
     role: "Juriste en droits humains, designer et fondatrice de KISQUEYA",
     figure: "Marie-Claire Bonheur",
@@ -51,6 +57,7 @@ const speakers = [
     image: "/images/marie-michelle-legrand.jpeg",
   },
   {
+    num: "07",
     name: "Vanessa Apollon",
     role: "Plasticienne, cheffe et fondatrice d’ARTPOLLON",
     figure: "Marie Sainte Dédée Bazile",
@@ -58,6 +65,7 @@ const speakers = [
     image: "/images/vanessa-appolon.jpeg",
   },
   {
+    num: "08",
     name: "Vany Jean-Baptiste",
     role: "Infirmière et entrepreneure",
     figure: "Grann Guiton",
@@ -65,6 +73,7 @@ const speakers = [
     image: "/images/vany-jean-baptiste.jpeg",
   },
   {
+    num: "09",
     name: "Woodshelle Comeau",
     role: "Entrepreneure culturelle et numérique, fondatrice de Bees Ayiti",
     figure: "Henriette Saint-Marc",
@@ -115,7 +124,11 @@ export default function Home() {
 
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="logo" href="#accueil" aria-label="Les Gardiennes de la Liberté — accueil">
+          <a
+            className="logo"
+            href="#accueil"
+            aria-label="Les Gardiennes de la Liberté — accueil"
+          >
             <span className="logo__sigle">LDC</span>
             <span className="logo__text">
               Les Gardiennes de
@@ -216,9 +229,8 @@ export default function Home() {
               />
             </div>
           </div>
+          <Countdown />
         </section>
-
-        <Countdown />
 
         <section className="manifeste section">
           <div className="container manifeste__grid">
@@ -244,12 +256,16 @@ export default function Home() {
 
         <section id="programme" className="programme section">
           <div className="container">
-            <p className="eyebrow">Vendredi 14 août</p>
-            <h2 className="section-title">Le programme de la journée</h2>
-            <p className="section-lead">
-              Dès midi, explorez les expositions et les espaces associatifs,
-              puis rejoignez la conférence à 18h.
-            </p>
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Vendredi 14 août</p>
+                <h2 className="section-title">Le programme de la journée</h2>
+              </div>
+              <p>
+                Dès midi, explorez les expositions et les espaces associatifs,
+                puis rejoignez la conférence à 18h.
+              </p>
+            </div>
             <ol className="programme__list">
               {programme.map((item) => (
                 <li key={item.num} className="programme__item">
@@ -269,19 +285,23 @@ export default function Home() {
 
         <section id="conference" className="conference section">
           <div className="container">
-            <p className="eyebrow">Conférence · 18h</p>
-            <h2 className="section-title">
-              Neuf femmes. Neuf mémoires. Un même élan de liberté.
-            </h2>
-            <p className="section-lead section-lead--wide">
-              Chaque intervenante incarne une figure féminine des luttes
-              haïtiennes et construit un pont entre son héritage et son propre
-              engagement.
-            </p>
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Conférence · 18h</p>
+                <h2 className="section-title">
+                  Neuf femmes. Neuf mémoires. Un même élan de liberté.
+                </h2>
+              </div>
+              <p>
+                Chaque intervenante incarne une figure féminine des luttes
+                haïtiennes et construit un pont entre son héritage et son propre
+                engagement.
+              </p>
+            </div>
 
             <div className="speakers">
               {speakers.map((speaker) => (
-                <article key={speaker.name} className="speaker-card">
+                <article key={speaker.name} className="panel-card speaker-card">
                   <a
                     className="speaker-card__media"
                     href={speaker.image}
@@ -298,9 +318,13 @@ export default function Home() {
                     />
                     <span className="speaker-card__overlay">Voir le visuel</span>
                   </a>
-                  <div className="speaker-card__body">
+                  <div className="panel-copy speaker-card__body">
+                    <span className="panel-number" aria-hidden="true">
+                      {speaker.num}
+                    </span>
                     <h3 className="speaker-card__name">{speaker.name}</h3>
                     <p className="speaker-card__role">{speaker.role}</p>
+                    <div className="memory-line" aria-hidden="true" />
                     <p className="speaker-card__label">Elle représente</p>
                     <h4 className="speaker-card__figure">{speaker.figure}</h4>
                     <p className="speaker-card__figure-desc">
@@ -347,16 +371,22 @@ export default function Home() {
 
         <section className="discover section">
           <div className="container">
-            <p className="eyebrow">Une journée ouverte à toutes et tous</p>
-            <h2 className="section-title">Découvrir, rencontrer, partager</h2>
-            <p className="section-lead section-lead--wide">
-              Bien au-delà de la conférence, l’événement rassemble des acteurs
-              culturels, associatifs et des familles autour d’espaces vivants.
-            </p>
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Une journée ouverte à toutes et tous</p>
+                <h2 className="section-title">
+                  Découvrir, rencontrer, partager
+                </h2>
+              </div>
+              <p>
+                Bien au-delà de la conférence, l’événement rassemble des acteurs
+                culturels, associatifs et des familles autour d’espaces vivants.
+              </p>
+            </div>
 
-            <div className="discover__grid">
-              <article className="discover-card discover-card--text">
-                <span className="discover-card__watermark" aria-hidden="true">
+            <div className="experience-grid discover__grid">
+              <article className="experience-card discover-card discover-card--text">
+                <span className="card-wordmark" aria-hidden="true">
                   Ensemble
                 </span>
                 <p className="eyebrow">Village engagé</p>
@@ -370,7 +400,7 @@ export default function Home() {
                 </p>
               </article>
 
-              <article className="discover-card discover-card--media">
+              <article className="experience-card children-card discover-card discover-card--media">
                 <div className="discover-card__copy">
                   <p className="eyebrow">Pour les plus jeunes</p>
                   <h3 className="discover-card__title">
@@ -393,21 +423,23 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="infos" className="infos section">
-          <div className="container">
-            <p className="eyebrow eyebrow--gold">Informations pratiques</p>
-            <h2 className="section-title section-title--light">
-              Rendez-vous à Nanterre
-            </h2>
-            <address className="infos__address">
-              Les Groues
-              <br />
-              290 rue de la Garenne
-              <br />
-              92000 Nanterre
-            </address>
+        <section id="infos" className="infos practical-section section">
+          <div className="container practical-grid">
+            <div className="practical-intro">
+              <p className="eyebrow eyebrow--gold">Informations pratiques</p>
+              <h2 className="section-title section-title--light">
+                Rendez-vous à Nanterre
+              </h2>
+              <address className="infos__address">
+                Les Groues
+                <br />
+                290 rue de la Garenne
+                <br />
+                92000 Nanterre
+              </address>
+            </div>
 
-            <div className="infos__blocks">
+            <div className="practical-cards infos__blocks">
               <div>
                 <h3>Quand</h3>
                 <p>
@@ -434,7 +466,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="infos__actions">
+            <div className="practical-actions infos__actions">
               <a
                 className="btn btn--gold"
                 href={MAPS_URL}
@@ -452,17 +484,17 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <div className="container site-footer__inner">
+        <div className="container footer-grid site-footer__inner">
           <div>
             <p className="site-footer__brand">Les Gardiennes de la Liberté</p>
             <p className="site-footer__tagline">
               Édition 2026 · Mémoire, engagement, transmission.
             </p>
-            <p className="site-footer__credit">
-              Une initiative de Lutte des Choisis, avec BOSAL et les structures
-              partenaires de l’événement.
-            </p>
           </div>
+          <p className="site-footer__credit">
+            Une initiative de Lutte des Choisis, avec BOSAL et les structures
+            partenaires de l’événement.
+          </p>
           <a className="site-footer__top" href="#accueil">
             Retour en haut ↑
           </a>

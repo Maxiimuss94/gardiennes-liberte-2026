@@ -36,43 +36,38 @@ export default function Countdown() {
 
   if (remaining === undefined) {
     return (
-      <section className="countdown" aria-label="Compte à rebours">
-        <p className="countdown__eyebrow">Le rendez-vous approche</p>
-        <p className="countdown__fallback">14 · 08 · 2026</p>
-      </section>
+      <div className="countdown" aria-label="Compte à rebours">
+        <p>Le rendez-vous approche</p>
+        <span className="countdown__fallback">14 · 08 · 2026</span>
+      </div>
     );
   }
 
   if (remaining === null) {
     return (
-      <section className="countdown" aria-live="polite">
-        <p className="countdown__eyebrow">Le rendez-vous approche</p>
-        <p className="countdown__started">L’événement a commencé</p>
-      </section>
+      <div className="countdown" aria-live="polite">
+        <p>Le rendez-vous approche</p>
+        <span className="countdown__started">L’événement a commencé</span>
+      </div>
     );
   }
 
   return (
-    <section className="countdown" aria-live="polite">
-      <p className="countdown__eyebrow">Le rendez-vous approche</p>
-      <div className="countdown__grid">
-        <div className="countdown__item">
-          <span className="countdown__value">{remaining.days}</span>
-          <span className="countdown__unit">
-            {remaining.days <= 1 ? "jour" : "jours"}
-          </span>
-        </div>
-        <div className="countdown__item">
-          <span className="countdown__value">{remaining.hours}</span>
-          <span className="countdown__unit">
-            {remaining.hours <= 1 ? "heure" : "heures"}
-          </span>
-        </div>
-        <div className="countdown__item">
-          <span className="countdown__value">{remaining.minutes}</span>
-          <span className="countdown__unit">min</span>
-        </div>
+    <div className="countdown" aria-live="polite">
+      <p>Le rendez-vous approche</p>
+      <div>
+        <span>
+          <strong>{remaining.days}</strong>{" "}
+          {remaining.days <= 1 ? "jour" : "jours"}
+        </span>
+        <span>
+          <strong>{remaining.hours}</strong>{" "}
+          {remaining.hours <= 1 ? "heure" : "heures"}
+        </span>
+        <span>
+          <strong>{remaining.minutes}</strong> min
+        </span>
       </div>
-    </section>
+    </div>
   );
 }
