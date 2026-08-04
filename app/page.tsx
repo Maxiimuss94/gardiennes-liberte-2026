@@ -115,6 +115,49 @@ const programme = [
   },
 ] as const;
 
+const authors = [
+  {
+    num: "01",
+    name: "Cottecheese Pierre",
+    role: "Autrice",
+    book: "Être mariée n’est pas le plan A",
+    image: "/images/authors/cottecheese-pierre.jpeg",
+    alt: "Cottecheese Pierre et son ouvrage Être mariée n’est pas le plan A",
+  },
+  {
+    num: "02",
+    name: "Mondy Methelus",
+    role: "Auteur",
+    book: "Haïti, le prix d’avoir brisé les chaînes",
+    image: "/images/authors/mondy-methelus.jpeg",
+    alt: "Mondy Methelus et son ouvrage Haïti, le prix d’avoir brisé les chaînes",
+  },
+  {
+    num: "03",
+    name: "Pierre Louis",
+    role: "Auteur",
+    book: "Vie spirituelle et initiatique serpentée",
+    image: "/images/authors/pierre-louis.jpeg",
+    alt: "Pierre Louis et son ouvrage Vie spirituelle et initiatique serpentée",
+  },
+  {
+    num: "04",
+    name: "Roberson Pierre",
+    role: "Auteur",
+    book: "J’ai vengé la race & Malouk",
+    image: "/images/authors/roberson-pierre.jpeg",
+    alt: "Roberson Pierre et ses ouvrages J’ai vengé la race et Malouk",
+  },
+  {
+    num: "05",
+    name: "Watson Germain",
+    role: "Auteur",
+    book: "Là où tout a commencé",
+    image: "/images/authors/watson-germain.jpeg",
+    alt: "Watson Germain et son ouvrage Là où tout a commencé",
+  },
+] as const;
+
 const partners = [
   {
     name: "Safety Promo",
@@ -173,6 +216,7 @@ export default function Home() {
           <nav className="nav" aria-label="Navigation principale">
             <a href="#programme">Programme</a>
             <a href="#conference">Conférence</a>
+            <a href="#auteurs">Auteurs</a>
             <a href="#fanm-vanyan">Exposition</a>
             <a href="#partenaires">Partenaires</a>
             <a href="#infos">Infos pratiques</a>
@@ -364,6 +408,57 @@ export default function Home() {
                     <p className="speaker-card__figure-desc">
                       {speaker.figureDesc}
                     </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="auteurs" className="authors-section">
+          <div className="container">
+            <div className="authors-heading">
+              <div>
+                <p className="authors-kicker">
+                  Rencontres littéraires · Auteurs &amp; exposants
+                </p>
+                <h2>Des voix, des livres, des mémoires.</h2>
+              </div>
+              <p className="authors-intro">
+                Découvrez les auteurs présents lors de cette édition et les
+                ouvrages qu’ils viendront présenter. À travers leurs récits,
+                leurs recherches et leurs réflexions, ils prolongent le travail
+                de mémoire, de transmission et de dialogue porté par
+                l’événement.
+              </p>
+            </div>
+
+            <div className="authors-grid">
+              {authors.map((author) => (
+                <article key={author.name} className="author-card">
+                  <a
+                    href={author.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="author-image"
+                    aria-label={`Voir la présentation de ${author.name}`}
+                  >
+                    <Image
+                      src={author.image}
+                      alt={author.alt}
+                      width={940}
+                      height={788}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1050px) 50vw, 33vw"
+                    />
+                    <span>Voir la présentation</span>
+                  </a>
+                  <div className="author-copy">
+                    <p className="author-number">{author.num}</p>
+                    <h3>{author.name}</h3>
+                    <p className="author-role">{author.role}</p>
+                    <div className="author-divider" aria-hidden="true" />
+                    <p className="book-label">Ouvrage présenté</p>
+                    <h4>{author.book}</h4>
                   </div>
                 </article>
               ))}
