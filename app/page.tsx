@@ -1,0 +1,473 @@
+import Image from "next/image";
+import Countdown from "./countdown";
+
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Les+Groues+290+rue+de+la+Garenne+92000+Nanterre";
+
+const CALENDAR_URL =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Les+Gardiennes+de+la+Libert%C3%A9+2026&dates=20260814T100000Z%2F20260814T220000Z&details=Une+femme+d%27aujourd%27hui+porte+la+m%C3%A9moire+d%27une+femme+d%27hier.&location=Les+Groues%2C+290+rue+de+la+Garenne%2C+92000+Nanterre";
+
+const speakers = [
+  {
+    name: "Cottecheese Pierre",
+    role: "Auteure, conférencière et présidente de Fanm Eklere",
+    figure: "Cécile Attiman Coidavid",
+    figureDesc: "Prêtresse vodou de la cérémonie du Bois Caïman",
+    image: "/images/cottecheese-pierre.jpeg",
+  },
+  {
+    name: "Daïna Mervilus",
+    role: "Étudiante en ingénierie d’affaires et podcasteuse engagée",
+    figure: "Suzanne Bel-Air",
+    figureDesc: "Lieutenante et martyre de la résistance",
+    image: "/images/daina-mervilus.jpeg",
+  },
+  {
+    name: "Jehyna Sahyeir Celestin",
+    role: "Artiste et chercheuse",
+    figure: "Victoria Montou",
+    figureDesc: "Guerrière et protagoniste de la résistance",
+    image: "/images/jehyna-sahyeir.jpeg",
+  },
+  {
+    name: "Kerish H. Roussel",
+    role: "Politiste et présidente de PAC Social",
+    figure: "Catherine Flon",
+    figureDesc: "Couturière du drapeau de l’indépendance",
+    image: "/images/kerish-roussel.jpeg",
+  },
+  {
+    name: "Kerline Morisseau",
+    role: "Enseignante et présidente associative",
+    figure: "Marie-Jeanne Lamartinière",
+    figureDesc: "Guerrière de la Crête-à-Pierrot",
+    image: "/images/kerline-morisseau.jpeg",
+  },
+  {
+    name: "Marie-Michelle Legrand",
+    role: "Juriste en droits humains, designer et fondatrice de KISQUEYA",
+    figure: "Marie-Claire Bonheur",
+    figureDesc: "Soignante, protectrice et première impératrice d’Haïti",
+    image: "/images/marie-michelle-legrand.jpeg",
+  },
+  {
+    name: "Vanessa Apollon",
+    role: "Plasticienne, cheffe et fondatrice d’ARTPOLLON",
+    figure: "Marie Sainte Dédée Bazile",
+    figureDesc: "Gardienne de la mémoire de Dessalines",
+    image: "/images/vanessa-appolon.jpeg",
+  },
+  {
+    name: "Vany Jean-Baptiste",
+    role: "Infirmière et entrepreneure",
+    figure: "Grann Guiton",
+    figureDesc: "Initiatrice spirituelle et porteuse de mémoire",
+    image: "/images/vany-jean-baptiste.jpeg",
+  },
+  {
+    name: "Woodshelle Comeau",
+    role: "Entrepreneure culturelle et numérique, fondatrice de Bees Ayiti",
+    figure: "Henriette Saint-Marc",
+    figureDesc: "Espionne de la résistance",
+    image: "/images/woodshelle-comeau.jpeg",
+  },
+] as const;
+
+const programme = [
+  {
+    num: "01",
+    time: "12:00",
+    title: "Ouverture des portes",
+    desc: "Accueil du public et découverte des espaces de l’événement.",
+  },
+  {
+    num: "02",
+    time: "TOUTE LA JOURNÉE",
+    title: "Expositions & village associatif",
+    desc: "Fanm Vanyan par BOSAL, exposants, associations et initiatives engagées.",
+  },
+  {
+    num: "03",
+    time: "EN CONTINU",
+    title: "Espace enfants",
+    desc: "Animations éducatives, jeux créatifs et moments de découverte avec Patricia Principal.",
+  },
+  {
+    num: "04",
+    time: "18:00",
+    title: "Conférence — femmes d’hier, combats d’aujourd’hui",
+    desc: "Neuf femmes prennent la parole en incarnant neuf figures féminines des luttes haïtiennes.",
+  },
+  {
+    num: "05",
+    time: "00:00",
+    title: "Clôture de l’édition 2026",
+    desc: "Fin d’une journée de mémoire, de dialogue et de transmission.",
+  },
+] as const;
+
+export default function Home() {
+  return (
+    <>
+      <a className="skip-link" href="#accueil">
+        Aller au contenu
+      </a>
+
+      <header className="site-header">
+        <div className="site-header__inner">
+          <a className="logo" href="#accueil" aria-label="Les Gardiennes de la Liberté — accueil">
+            <span className="logo__sigle">LDC</span>
+            <span className="logo__text">
+              Les Gardiennes de
+              <br />
+              la Liberté
+            </span>
+          </a>
+
+          <nav className="nav" aria-label="Navigation principale">
+            <a href="#programme">Programme</a>
+            <a href="#conference">Conférence</a>
+            <a href="#fanm-vanyan">Exposition</a>
+            <a href="#infos">Infos pratiques</a>
+          </nav>
+
+          <a
+            className="btn btn--header"
+            href={MAPS_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Itinéraire
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section id="accueil" className="hero">
+          <div className="hero__noise" aria-hidden="true" />
+          <div className="hero__circles" aria-hidden="true" />
+          <div className="container hero__grid">
+            <div className="hero__content">
+              <p className="eyebrow eyebrow--gold">Édition 2026 · Nanterre</p>
+              <h1 className="hero__title">
+                <span className="hero__title-main">Les Gardiennes</span>
+                <span className="hero__title-sub">de la Liberté</span>
+              </h1>
+              <blockquote className="hero__quote">
+                Une femme d’aujourd’hui porte la mémoire d’une femme d’hier.
+              </blockquote>
+              <p className="hero__lead">
+                Une journée culturelle et familiale pour célébrer les femmes de
+                lutte, relier les mémoires et transmettre un héritage vivant.
+              </p>
+              <div className="hero__actions">
+                <a className="btn btn--gold" href="#programme">
+                  Découvrir le programme
+                </a>
+                <a
+                  className="btn btn--ghost"
+                  href={CALENDAR_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Ajouter à l’agenda
+                </a>
+              </div>
+              <dl className="hero__meta">
+                <div>
+                  <dt>Date</dt>
+                  <dd>Vendredi 14 août 2026</dd>
+                </div>
+                <div>
+                  <dt>Horaires</dt>
+                  <dd>12h — minuit</dd>
+                </div>
+                <div>
+                  <dt>Lieu</dt>
+                  <dd>Les Groues, Nanterre</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="hero__collage" aria-hidden="true">
+              <span className="hero__year">2026</span>
+              <Image
+                className="flyer flyer--a"
+                src="/images/daina-mervilus.jpeg"
+                alt=""
+                width={940}
+                height={788}
+                priority
+              />
+              <Image
+                className="flyer flyer--b"
+                src="/images/cottecheese-pierre.jpeg"
+                alt=""
+                width={940}
+                height={788}
+                priority
+              />
+              <Image
+                className="flyer flyer--c"
+                src="/images/jehyna-sahyeir.jpeg"
+                alt=""
+                width={940}
+                height={788}
+              />
+            </div>
+          </div>
+        </section>
+
+        <Countdown />
+
+        <section className="manifeste section">
+          <div className="container manifeste__grid">
+            <div>
+              <p className="eyebrow">6 ans d’engagement · 235 ans de mémoire</p>
+              <h2 className="section-title">
+                Un héritage à transmettre, une parole à faire vivre.
+              </h2>
+            </div>
+            <div className="manifeste__texts">
+              <p>
+                Les Gardiennes de la Liberté réunit histoire, culture et
+                engagement citoyen autour de celles qui ont résisté, soigné,
+                protégé, organisé et transmis.
+              </p>
+              <p>
+                Cette édition fait dialoguer les figures féminines de l’histoire
+                haïtienne avec les combats de femmes engagées aujourd’hui.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="programme" className="programme section">
+          <div className="container">
+            <p className="eyebrow">Vendredi 14 août</p>
+            <h2 className="section-title">Le programme de la journée</h2>
+            <p className="section-lead">
+              Dès midi, explorez les expositions et les espaces associatifs,
+              puis rejoignez la conférence à 18h.
+            </p>
+            <ol className="programme__list">
+              {programme.map((item) => (
+                <li key={item.num} className="programme__item">
+                  <span className="programme__num" aria-hidden="true">
+                    {item.num}
+                  </span>
+                  <div className="programme__body">
+                    <p className="programme__time">{item.time}</p>
+                    <h3 className="programme__title">{item.title}</h3>
+                    <p className="programme__desc">{item.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="conference" className="conference section">
+          <div className="container">
+            <p className="eyebrow">Conférence · 18h</p>
+            <h2 className="section-title">
+              Neuf femmes. Neuf mémoires. Un même élan de liberté.
+            </h2>
+            <p className="section-lead section-lead--wide">
+              Chaque intervenante incarne une figure féminine des luttes
+              haïtiennes et construit un pont entre son héritage et son propre
+              engagement.
+            </p>
+
+            <div className="speakers">
+              {speakers.map((speaker) => (
+                <article key={speaker.name} className="speaker-card">
+                  <a
+                    className="speaker-card__media"
+                    href={speaker.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Voir le visuel de ${speaker.name}`}
+                  >
+                    <Image
+                      src={speaker.image}
+                      alt=""
+                      width={940}
+                      height={788}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1050px) 50vw, 33vw"
+                    />
+                    <span className="speaker-card__overlay">Voir le visuel</span>
+                  </a>
+                  <div className="speaker-card__body">
+                    <h3 className="speaker-card__name">{speaker.name}</h3>
+                    <p className="speaker-card__role">{speaker.role}</p>
+                    <p className="speaker-card__label">Elle représente</p>
+                    <h4 className="speaker-card__figure">{speaker.figure}</h4>
+                    <p className="speaker-card__figure-desc">
+                      {speaker.figureDesc}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="fanm-vanyan" className="fanm section">
+          <div className="fanm__circles" aria-hidden="true" />
+          <div className="container fanm__grid">
+            <div>
+              <p className="eyebrow eyebrow--gold">
+                Exposition · Association BOSAL
+              </p>
+              <h2 className="fanm__title">Fanm Vanyan</h2>
+              <p className="fanm__subtitle">Femmes vaillantes</p>
+            </div>
+            <div className="fanm__content">
+              <p>
+                Une exposition consacrée aux femmes qui ont compté dans
+                l’histoire d’Haïti, mais dont les parcours restent trop souvent
+                tus, réduits ou relégués au second plan.
+              </p>
+              <p>
+                De la résistance d’Anacaona aux combats de l’indépendance,
+                l’exposition remet ces voix au centre du récit. Elle invite à
+                regarder l’histoire autrement, à reconnaître la pluralité des
+                engagements et à transmettre ces mémoires aux générations
+                futures.
+              </p>
+              <ul className="fanm__pills">
+                <li>Résister</li>
+                <li>Se souvenir</li>
+                <li>Transmettre</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="discover section">
+          <div className="container">
+            <p className="eyebrow">Une journée ouverte à toutes et tous</p>
+            <h2 className="section-title">Découvrir, rencontrer, partager</h2>
+            <p className="section-lead section-lead--wide">
+              Bien au-delà de la conférence, l’événement rassemble des acteurs
+              culturels, associatifs et des familles autour d’espaces vivants.
+            </p>
+
+            <div className="discover__grid">
+              <article className="discover-card discover-card--text">
+                <span className="discover-card__watermark" aria-hidden="true">
+                  Ensemble
+                </span>
+                <p className="eyebrow">Village engagé</p>
+                <h3 className="discover-card__title">
+                  Associations &amp; exposants
+                </h3>
+                <p>
+                  Rencontrez des associations, artistes, entrepreneurs et
+                  porteurs de projets venus présenter leurs actions, leurs
+                  créations et leurs engagements.
+                </p>
+              </article>
+
+              <article className="discover-card discover-card--media">
+                <div className="discover-card__copy">
+                  <p className="eyebrow">Pour les plus jeunes</p>
+                  <h3 className="discover-card__title">
+                    Un espace enfants dédié
+                  </h3>
+                  <p>
+                    Animations éducatives, jeux, activités créatives,
+                    accompagnement des familles et moments de découverte.
+                  </p>
+                </div>
+                <Image
+                  className="discover-card__image"
+                  src="/images/espace-enfants.jpeg"
+                  alt="Espace enfants de l’événement Les Gardiennes de la Liberté"
+                  width={940}
+                  height={788}
+                />
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="infos" className="infos section">
+          <div className="container">
+            <p className="eyebrow eyebrow--gold">Informations pratiques</p>
+            <h2 className="section-title section-title--light">
+              Rendez-vous à Nanterre
+            </h2>
+            <address className="infos__address">
+              Les Groues
+              <br />
+              290 rue de la Garenne
+              <br />
+              92000 Nanterre
+            </address>
+
+            <div className="infos__blocks">
+              <div>
+                <h3>Quand</h3>
+                <p>
+                  Vendredi 14 août 2026
+                  <br />
+                  De 12h à minuit
+                </p>
+              </div>
+              <div>
+                <h3>Conférence</h3>
+                <p>
+                  À partir de 18h
+                  <br />
+                  Panel de neuf intervenantes
+                </p>
+              </div>
+              <div>
+                <h3>Contact</h3>
+                <p>
+                  <a href="tel:+33766547386">07 66 54 73 86</a>
+                  <br />
+                  Pour toute information
+                </p>
+              </div>
+            </div>
+
+            <div className="infos__actions">
+              <a
+                className="btn btn--gold"
+                href={MAPS_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Ouvrir l’itinéraire
+              </a>
+              <a className="btn btn--ghost" href="tel:+33766547386">
+                Appeler l’organisateur
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container site-footer__inner">
+          <div>
+            <p className="site-footer__brand">Les Gardiennes de la Liberté</p>
+            <p className="site-footer__tagline">
+              Édition 2026 · Mémoire, engagement, transmission.
+            </p>
+            <p className="site-footer__credit">
+              Une initiative de Lutte des Choisis, avec BOSAL et les structures
+              partenaires de l’événement.
+            </p>
+          </div>
+          <a className="site-footer__top" href="#accueil">
+            Retour en haut ↑
+          </a>
+        </div>
+      </footer>
+    </>
+  );
+}
