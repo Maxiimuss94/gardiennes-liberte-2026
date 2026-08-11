@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Countdown from "./countdown";
+import InstagramReel, { eventVideo } from "./components/InstagramReel";
 
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Les+Groues+290+rue+de+la+Garenne+92000+Nanterre";
@@ -329,6 +330,38 @@ export default function Home() {
                 haïtienne avec les combats de femmes engagées aujourd’hui.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section id="video-presentation" className="video-section">
+          <div className="video-section__circles" aria-hidden="true" />
+          <div className="container video-grid">
+            <div className="video-copy">
+              <p className="video-kicker">Présentation · Édition 2026</p>
+              <h2>L’événement en images.</h2>
+              <div className="video-description">
+                <p>
+                  Découvrez l’esprit des Gardiennes de la Liberté : une journée
+                  de mémoire, de culture, de rencontres et de transmission,
+                  consacrée aux femmes qui ont participé aux luttes et à la
+                  construction de l’histoire haïtienne.
+                </p>
+                <p>
+                  Le 14 août 2026, artistes, autrices, auteurs, associations,
+                  intervenantes et familles se réuniront à Nanterre pour faire
+                  vivre cet héritage et créer de nouveaux espaces de dialogue.
+                </p>
+              </div>
+              <a
+                className="instagram-link"
+                href={eventVideo.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Voir le Reel sur Instagram
+              </a>
+            </div>
+            <InstagramReel />
           </div>
         </section>
 
