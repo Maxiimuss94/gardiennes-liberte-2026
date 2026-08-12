@@ -190,6 +190,54 @@ const partners = [
     format: "square",
     alt: "Logo de l’association BOSAL",
   },
+  {
+    name: "Botanika",
+    image: "/images/partners/botanika.jpeg",
+    format: "wide",
+    alt: "Logo de Botanika",
+  },
+  {
+    name: "UNITY",
+    image: "/images/partners/unity.jpeg",
+    format: "wide",
+    alt: "Logo de UNITY",
+  },
+  {
+    name: "KJade Hair",
+    image: "/images/partners/kjade-hair.jpeg",
+    format: "square",
+    alt: "Logo de KJade Hair",
+  },
+  {
+    name: "DJ Jaypee Ayiti",
+    image: "/images/partners/dj-jaypee-ayiti.jpeg",
+    format: "square",
+    alt: "Logo de DJ Jaypee Ayiti",
+  },
+  {
+    name: "Yin & Yang Ka",
+    image: "/images/partners/yin-yang-ka.jpeg",
+    format: "wide",
+    alt: "Logo de Yin & Yang Ka",
+  },
+  {
+    name: "AAS — Accompagnement à l’Aide Sociale",
+    image: "/images/partners/aas.jpeg",
+    format: "wide",
+    alt: "Logo de l’association AAS — Accompagnement à l’Aide Sociale",
+  },
+  {
+    name: "Brum’Hair",
+    image: "/images/partners/brum-hair.jpeg",
+    format: "square",
+    alt: "Logo de Brum’Hair",
+  },
+  {
+    name: "Artpollon",
+    image: "/images/partners/artpollon.jpeg",
+    format: "square",
+    alt: "Logo d’Artpollon",
+  },
 ] as const;
 
 export default function Home() {
